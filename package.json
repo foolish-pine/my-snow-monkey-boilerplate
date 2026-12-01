@@ -36,6 +36,6 @@
 		"stylelint-config-recess-order": "7.10.1"
 	},
 	"volta": {
-		"node": "26.13.1"
+		"node": "26.14.0"
 	}
 }
