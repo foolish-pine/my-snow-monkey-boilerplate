@@ -3,61 +3,67 @@ on:
     push:
         branches: [main]
     pull_request:
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
 jobs:
     ci:
         name: CI
         runs-on: ubuntu-latest
         permissions:
             contents: read
-        timeout-minutes: 5
+        timeout-minutes: 10
         steps:
             - name: Checkout code
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
             - name: Set up mise
               uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
               with:
                   minimum_release_age: '7d'
-            - name: Get pnpm directories
-              id: pnpm-dirs
+            - name: Set up PHP
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+              with:
+                  php-version: '8.3'
+            - name: Get cache directories
+              id: cache-dirs
               run: |
-                  echo "store=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-                  echo "cache=$(pnpm cache path)" >> "$GITHUB_OUTPUT"
+                  {
+                      echo "pnpm-store=$(pnpm store path)"
+                      echo "pnpm-cache=$(pnpm cache path)"
+                      echo "composer=$(composer config cache-files-dir)"
+                  } >> "$GITHUB_OUTPUT"
             - name: Restore pnpm store
               id: pnpm-store-cache
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
-                  path: ${{ steps.pnpm-dirs.outputs.store }}
+                  path: ${{ steps.cache-dirs.outputs.pnpm-store }}
                   key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
                   restore-keys: |
                       pnpm-store-${{ runner.os }}-
             - name: Restore lockfile verification log
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
-                  path: ${{ steps.pnpm-dirs.outputs.cache }}/lockfile-verified.jsonl
+                  path: ${{ steps.cache-dirs.outputs.pnpm-cache }}/lockfile-verified.jsonl
                   key: pnpm-lockfile-verified-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-            - name: Set up PHP
-              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+            - name: Restore Composer cache
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
-                  php-version: '8.3'
-            - name: Get Composer cache directory
-              id: composer-cache
-              run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
-            - name: Cache Composer packages
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-              with:
-                  path: ${{ steps.composer-cache.outputs.dir }}
-                  key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-                  restore-keys: ${{ runner.os }}-composer-
+                  path: ${{ steps.cache-dirs.outputs.composer }}
+                  key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+                  restore-keys: |
+                      composer-${{ runner.os }}-
             - name: Install Node dependencies
               run: pnpm install --frozen-lockfile
             - name: Install Composer dependencies
-              run: composer install
-            - name: Build plugin
-              run: pnpm build
+              run: composer install --no-interaction --no-progress
             - name: Lint PHP files
               run: composer lint
-            - name: Lint Other files
+            - name: Lint other files
               run: pnpm lint
+            - name: Build plugin
+              run: pnpm build
             - name: Prune pnpm store
               if: steps.pnpm-store-cache.outputs.cache-hit != 'true'
               run: pnpm store prune --yes
