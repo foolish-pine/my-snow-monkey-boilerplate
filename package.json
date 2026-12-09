@@ -11,11 +11,11 @@
 		"watch:styles": "npm run postcss -- -w",
 		"watch:server": "browser-sync start --proxy \"localhost:8888\" --files .",
 		"lint": "run-p lint:*",
-		"lint:stylelint": "stylelint \"src/**/*.css\"",
 		"lint:prettier": "prettier . --check",
-		"fix": "run-s fix:{stylelint,prettier}",
-		"fix:stylelint": "npm run lint:stylelint -- --fix",
-		"fix:prettier": "npm run lint:prettier -- --write"
+		"lint:stylelint": "stylelint \"src/**/*.css\"",
+		"fix": "run-s fix:stylelint fix:prettier",
+		"fix:prettier": "npm run lint:prettier -- --write",
+		"fix:stylelint": "npm run lint:stylelint -- --fix"
 	},
 	"devDependencies": {
 		"@wordpress/browserslist-config": "7.2.0",
