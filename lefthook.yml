@@ -1,16 +1,14 @@
 pre-commit:
-    parallel: true
+    piped: true
     jobs:
-        - name: lint-and-fix
-          group:
-              piped: true
-              jobs:
-                  - run: pnpm exec stylelint {staged_files} --fix
-                    glob: '*.css'
-                    stage_fixed: true
-                  - run: pnpm exec prettier {staged_files} --write --check --ignore-unknown
-                    stage_fixed: true
-        - name: fix-php
-          run: vendor/bin/phpcbf {staged_files} --standard=./phpcs.xml.dist --report=summary
+        - name: stylelint
+          run: pnpm exec stylelint --fix {staged_files}
+          glob: 'src/**/*.css'
+          stage_fixed: true
+        - name: prettier
+          run: pnpm exec prettier --write --ignore-unknown {staged_files}
+          stage_fixed: true
+        - name: phpcbf
+          run: vendor/bin/phpcbf --standard=./phpcs.xml.dist --report=summary {staged_files}
           glob: '*.php'
           stage_fixed: true
