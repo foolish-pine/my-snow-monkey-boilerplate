@@ -11,7 +11,7 @@
 		"watch:styles": "npm run postcss -- -w",
 		"watch:server": "browser-sync start --proxy \"localhost:8888\" --files .",
 		"lint": "run-p lint:*",
-		"lint:stylelint": "stylelint '**/*.css'",
+		"lint:stylelint": "stylelint \"src/**/*.css\"",
 		"lint:prettier": "prettier . --check --ignore-unknown",
 		"fix": "run-s fix:{stylelint,prettier}",
 		"fix:stylelint": "npm run lint:stylelint -- --fix",
