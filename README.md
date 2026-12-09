@@ -27,7 +27,7 @@ git clone https://github.com/foolish-pine/my-snow-monkey-boilerplate
 cd my-snow-monkey-boilerplate
 ```
 
-1. Install Node.js, pnpm and the dependencies, and set up Git hooks:
+2. Install Node.js, pnpm and the dependencies, and set up Git hooks:
 
 ```bash
 mise install
