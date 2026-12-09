@@ -5,16 +5,14 @@ dist/
 node_modules/
 vendor/
 
-# logs
-npm-debug.log*
+# PHP_CodeSniffer cache
+.cache/*
+!.cache/.gitkeep
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# macOS
 .DS_Store
-
-# cache
-.cache/*
-!.cache/.gitkeep
