@@ -13,7 +13,7 @@ A development boilerplate based on the official My Snow Monkey plugin template. 
 ## Requirements
 
 - [Docker](https://www.docker.com/products/docker-desktop/)
-- [Volta](https://volta.sh/)
+- [mise](https://mise.jdx.dev/)
 - [PHP](https://www.php.net/) 8.3 or later
 - [Composer](https://getcomposer.org/)
 - [Snow Monkey](https://snow-monkey.2inc.org/) theme (purchased separately)
@@ -27,9 +27,10 @@ git clone https://github.com/foolish-pine/my-snow-monkey-boilerplate
 cd my-snow-monkey-boilerplate
 ```
 
-1. Install Node.js dependencies and set up Git hooks:
+1. Install Node.js and its dependencies, and set up Git hooks:
 
 ```bash
+mise install
 npm install
 npx lefthook install
 ```
