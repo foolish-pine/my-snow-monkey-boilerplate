@@ -5,10 +5,10 @@ pre-commit:
           group:
               piped: true
               jobs:
-                  - run: npx stylelint {staged_files} --fix
+                  - run: pnpm exec stylelint {staged_files} --fix
                     glob: '*.css'
                     stage_fixed: true
-                  - run: npx prettier {staged_files} --write --check --ignore-unknown
+                  - run: pnpm exec prettier {staged_files} --write --check --ignore-unknown
                     stage_fixed: true
         - name: fix-php
           run: vendor/bin/phpcbf {staged_files} --standard=./phpcs.xml.dist --report=summary

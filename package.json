@@ -6,16 +6,16 @@
 		"wp-env": "wp-env",
 		"postcss": "postcss src/styles/style.css --dir dist",
 		"build": "run-p build:*",
-		"build:styles": "npm run postcss",
+		"build:styles": "pnpm postcss",
 		"watch": "run-p watch:*",
-		"watch:styles": "npm run postcss -- -w",
+		"watch:styles": "pnpm postcss -w",
 		"watch:server": "browser-sync start --proxy \"localhost:8888\" --files .",
 		"lint": "run-p lint:*",
 		"lint:prettier": "prettier . --check",
 		"lint:stylelint": "stylelint \"src/**/*.css\"",
 		"fix": "run-s fix:stylelint fix:prettier",
-		"fix:prettier": "npm run lint:prettier -- --write",
-		"fix:stylelint": "npm run lint:stylelint -- --fix"
+		"fix:prettier": "pnpm lint:prettier --write",
+		"fix:stylelint": "pnpm lint:stylelint --fix"
 	},
 	"devDependencies": {
 		"@wordpress/browserslist-config": "7.2.0",
@@ -32,7 +32,14 @@
 		"postcss-import": "17.0.1",
 		"postcss-nested": "9.0.1",
 		"postcss-preset-env": "11.6.3",
+		"prettier": "3.10.1",
 		"stylelint": "17.16.0",
 		"stylelint-config-recess-order": "7.10.2"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"onFail": "error"
+		}
 	}
 }

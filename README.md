@@ -27,12 +27,12 @@ git clone https://github.com/foolish-pine/my-snow-monkey-boilerplate
 cd my-snow-monkey-boilerplate
 ```
 
-1. Install Node.js and its dependencies, and set up Git hooks:
+1. Install Node.js, pnpm and the dependencies, and set up Git hooks:
 
 ```bash
 mise install
-npm install
-npx lefthook install
+pnpm install
+pnpm exec lefthook install
 ```
 
 3. Install PHP dependencies:
@@ -49,10 +49,10 @@ This project uses `@wordpress/env` for local development:
 
 ```bash
 # Start WordPress environment (accessible at http://localhost:8888)
-npm run wp-env start
+pnpm wp-env start
 
 # Stop the environment
-npm run wp-env stop
+pnpm wp-env stop
 ```
 
 The plugin will be automatically mapped to `wp-content/plugins/my-snow-monkey` in the WordPress installation.
@@ -70,7 +70,7 @@ The plugin will be automatically mapped to `wp-content/plugins/my-snow-monkey` i
 Start the development server with file watching and live reload:
 
 ```bash
-npm run watch
+pnpm watch
 ```
 
 This will:
@@ -85,10 +85,10 @@ This will:
 
 ```bash
 # Build all assets (CSS)
-npm run build
+pnpm build
 
 # Build CSS only
-npm run build:styles
+pnpm build:styles
 ```
 
 The build process compiles CSS files from `src/styles/` through PostCSS (with imports, nesting, vendor prefixing, and minification) and outputs the result to `dist/style.css`, which is automatically loaded in WordPress.
@@ -97,13 +97,13 @@ The build process compiles CSS files from `src/styles/` through PostCSS (with im
 
 ```bash
 # Run all linters
-npm run lint
+pnpm lint
 
 # Lint CSS files
-npm run lint:stylelint
+pnpm lint:stylelint
 
 # Check code formatting
-npm run lint:prettier
+pnpm lint:prettier
 
 # Lint PHP files
 composer lint
@@ -113,13 +113,13 @@ composer lint
 
 ```bash
 # Auto-fix all issues
-npm run fix
+pnpm fix
 
 # Fix CSS issues
-npm run fix:stylelint
+pnpm fix:stylelint
 
 # Fix code formatting
-npm run fix:prettier
+pnpm fix:prettier
 
 # Fix PHP issues
 composer fix
@@ -136,7 +136,7 @@ composer fix
 @import url(your-custom-file.css);
 ```
 
-3. Run `npm run build` or `npm run watch` to compile
+3. Run `pnpm build` or `pnpm watch` to compile
 
 Your compiled CSS will be output to `dist/style.css` and automatically loaded in WordPress.
 
