@@ -3,8 +3,6 @@ export default {
 		'postcss-import': {},
 		'postcss-nested': {},
 		'postcss-preset-env': {},
-		cssnano: {
-			preset: 'default',
-		},
+		cssnano: {},
 	},
 };

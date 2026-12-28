@@ -24,7 +24,7 @@
 		"@wordpress/stylelint-config": "28.0.1",
 		"autoprefixer": "10.7.1",
 		"browser-sync": "3.0.4",
-		"cssnano": "9.9.0",
+		"cssnano": "10.2.0",
 		"lefthook": "2.3.3",
 		"npm-run-all2": "9.1.0",
 		"postcss": "8.5.35",
