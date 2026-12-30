@@ -33,7 +33,7 @@
 		"postcss-nested": "9.0.1",
 		"postcss-preset-env": "11.6.3",
 		"prettier": "3.10.3",
-		"stylelint": "18.2.0",
+		"stylelint": "18.3.0",
 		"stylelint-config-recess-order": "7.10.2"
 	},
 	"devEngines": {
